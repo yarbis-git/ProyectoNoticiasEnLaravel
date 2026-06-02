@@ -16,7 +16,12 @@ return new class extends Migration
             $table->unsignedBigInteger('idReview')->nullable();
             $table->timestamp('datePublished')->useCurrent();
 
-            $table->foreign('idReview')->references('idReview')->on('publicationReview')->onDelete('cascade');
+            // SINTAXIS CORREGIDA: Usamos ->on() en lugar de ->constrained()
+            $table->foreign('idReview')
+                  ->references('idReview')
+                  ->on('publication_review')
+                  ->onDelete('cascade');
+
             $table->timestamps();
         });
     }
