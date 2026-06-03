@@ -44,4 +44,9 @@
             </x-primary-button>
         </div>
     </form>
+    <center>
+        <div>
+            <h1>(editor@portal.com / editor123)</h1>
+            <h1>(admin@portal.com / admin123)</h1>
+        </div>
 </x-guest-layout>
