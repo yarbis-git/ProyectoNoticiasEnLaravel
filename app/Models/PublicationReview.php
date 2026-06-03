@@ -3,22 +3,41 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class PublicationReview extends Model
 {
-    protected $table = 'tablecontent';
-    protected $primaryKey = 'idContent';
+    // Vinculación formal con la tabla física en formato snake_case
+    protected $table = 'publication_reviews';
+    protected $primaryKey = 'idReview';
     public $timestamps = false;
 
-    // Relación inversa: El contenido pertenece a un Editor
-    public function editor()
+    protected $casts = [
+        'approve' => 'boolean',
+    ];
+
+    /**
+     * Relación inversa: La revisión pertenece a una propuesta de contenido específica.
+     */
+    public function content(): BelongsTo
     {
-        return $this->belongsTo(Editor::class, 'idEditor', 'idEditor');
+        return $this->belongsTo(TableContent::class, 'idContent', 'idContent');
     }
 
-    // Relación: Un contenido puede tener muchas revisiones histórico
-    public function reviews()
+    /**
+     * Relación inversa: La revisión fue ejecutada por un Administrador.
+     */
+    public function administrator(): BelongsTo
     {
-        return $this->hasMany(PublicationReview::class, 'idContent', 'idContent');
+        return $this->belongsTo(Administrator::class, 'idAdmin', 'idAdmin');
+    }
+
+    /**
+     * Relación directa: Una revisión aprobada genera un artículo publicado.
+     */
+    public function publication(): HasOne
+    {
+        return $this->hasOne(Publication::class, 'idReview', 'idReview');
     }
 }

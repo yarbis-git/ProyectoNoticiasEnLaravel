@@ -3,14 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Publications extends Model
+class Publication extends Model
 {
     protected $table = 'publications';
     protected $primaryKey = 'idPublic';
     public $timestamps = false;
 
-    public function review()
+    public function review(): BelongsTo
     {
         return $this->belongsTo(PublicationReview::class, 'idReview', 'idReview');
     }

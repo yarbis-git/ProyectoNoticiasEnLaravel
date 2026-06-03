@@ -19,7 +19,7 @@ return new class extends Migration
             // SINTAXIS CORREGIDA: Usamos ->on() en lugar de ->constrained()
             $table->foreign('idReview')
                   ->references('idReview')
-                  ->on('publication_review')
+                  ->on('publication_reviews')
                   ->onDelete('cascade');
 
             $table->timestamps();
